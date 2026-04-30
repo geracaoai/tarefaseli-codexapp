@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Controle de Tarefas</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="login-view" id="loginView">
+        <div class="brand-panel">
+          <div class="brand-mark">CT</div>
+          <h1>Controle de Tarefas</h1>
+          <p>Organize prioridades, acompanhe vencimentos e mantenha o trabalho sob controle.</p>
+        </div>
+
+        <form class="login-card" id="loginForm">
+          <h2>Entrar</h2>
+          <label>
+            Usuario
+            <input id="username" name="username" autocomplete="username" required />
+          </label>
+          <label>
+            Senha
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <button type="submit">Acessar tarefas</button>
+          <p class="message" id="loginMessage" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="app-view hidden" id="appView">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Painel</p>
+            <h1>Minhas tarefas</h1>
+          </div>
+          <button class="ghost-button" id="logoutButton" type="button">Sair</button>
+        </header>
+
+        <section class="stats-grid" id="statsGrid"></section>
+
+        <section class="workspace">
+          <form class="task-form" id="taskForm">
+            <div class="form-heading">
+              <div>
+                <p class="eyebrow">Cadastro</p>
+                <h2 id="formTitle">Nova tarefa</h2>
+              </div>
+              <button class="ghost-button small hidden" id="cancelEditButton" type="button">Cancelar</button>
+            </div>
+
+            <label>
+              Nome
+              <input id="taskName" required maxlength="120" placeholder="Ex.: Revisar proposta" />
+            </label>
+
+            <label>
+              Descricao
+              <textarea id="taskDescription" required rows="5" placeholder="Descreva o que precisa ser feito"></textarea>
+            </label>
+
+            <div class="form-row">
+              <label>
+                Prioridade
+                <select id="taskPriority" required>
+                  <option value="p1">P1 - Alta</option>
+                  <option value="p2">P2 - Media</option>
+                  <option value="p3">P3 - Baixa</option>
+                </select>
+              </label>
+              <label>
+                Vencimento
+                <input id="taskDueDate" type="date" required />
+              </label>
+            </div>
+
+            <label class="check-row">
+              <input id="taskCompleted" type="checkbox" />
+              Concluida
+            </label>
+
+            <button type="submit" id="saveTaskButton">Salvar tarefa</button>
+            <p class="message" id="taskMessage" role="alert"></p>
+          </form>
+
+          <section class="task-panel">
+            <div class="panel-toolbar">
+              <div>
+                <p class="eyebrow">Lista</p>
+                <h2>Tarefas cadastradas</h2>
+              </div>
+              <select id="filterPriority" aria-label="Filtrar por prioridade">
+                <option value="all">Todas</option>
+                <option value="p1">P1</option>
+                <option value="p2">P2</option>
+                <option value="p3">P3</option>
+              </select>
+            </div>
+            <div class="task-list" id="taskList"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
